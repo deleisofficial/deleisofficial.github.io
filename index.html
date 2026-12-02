@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayodele Chimunda | Data Analyst</title>
+<meta name="description" content="Data analyst with a biostatistics and epidemiology background. Power BI, SQL, Excel, SPSS and Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6f7;--ink:#14263a;--muted:#4d6074;--line:#cfdadf;--accent:#0b6b63;--accent-2:#e3a008;--card:#ffffff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;line-height:1.15;margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;background:rgba(242,246,247,.95);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px;gap:16px;flex-wrap:wrap}
+nav strong{font-family:"Bricolage Grotesque",sans-serif}
+nav a{margin-left:20px;color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--accent)}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+h2{font-size:2rem;margin-bottom:28px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;padding:80px 0}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:18px}
+.hero p{color:var(--muted);max-width:34em}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none;background:var(--accent);color:#fff}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.chart h3{font-size:1.05rem;margin-bottom:4px}
+.chart small{color:var(--muted);display:block;margin-bottom:16px}
+.bar{margin:14px 0}
+.bar span{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem;margin-bottom:6px}
+.track{background:#e4ecee;border-radius:4px;height:16px}
+.fill{height:16px;border-radius:4px;background:var(--accent)}
+.fill.hi{background:var(--accent-2)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.about p{margin:0 0 16px;max-width:34em}
+.skills dt{font-weight:600;margin-top:14px}
+.skills dd{margin:2px 0 0;color:var(--muted)}
+.project{display:grid;grid-template-columns:300px 1fr;gap:28px;padding:28px 0;border-top:1px solid var(--line)}
+.project:first-of-type{border-top:0;padding-top:0}
+.shot{background:#dfe8ea;border:1px solid var(--line);border-radius:8px;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;text-align:center;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover}
+.project h3{font-size:1.4rem;margin-bottom:6px}
+.tags{color:var(--muted);font-size:.95rem;margin:0 0 10px}
+.project p{margin:0 0 10px;max-width:38em}
+.links a{margin-right:18px;font-weight:600}
+.edit{background:#fff4d6;border-radius:3px;padding:0 4px}
+.contact ul{list-style:none;padding:0;margin:0}
+.contact li{margin:8px 0}
+footer{padding:28px 0;color:var(--muted);font-size:.95rem}
+@media(max-width:760px){.hero,.about,.project{grid-template-columns:1fr}nav a{margin:0 16px 0 0}section{padding:52px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><strong>Ayodele Chimunda</strong>
+<div><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+
+<main class="wrap">
+<div class="hero" id="home">
+ <div>
+  <h1>Health and survey data, turned into decisions.</h1>
+  <p>I'm a data analyst with a background in biostatistics and epidemiology. I use Power BI, SQL, Excel, SPSS and Python to find out what drives outcomes and what to do about it.</p>
+  <div class="btns"><a class="btn" href="#projects">See my projects</a><a class="btn alt" href="#contact">Get in touch</a></div>
+ </div>
+ <div class="chart" role="img" aria-label="Bar chart: 34.8 percent of 18 to 25 year olds had good antibiotic knowledge versus 83.3 percent of those aged 60 and over">
+  <h3>Good antibiotic knowledge, by age</h3>
+  <small>From my survey of 350 adults in Isolo, Lagos</small>
+  <div class="bar"><span>Aged 18 to 25 <b>34.8%</b></span><div class="track"><div class="fill hi" style="width:34.8%"></div></div></div>
+  <div class="bar"><span>Aged 60 and over <b>83.3%</b></span><div class="track"><div class="fill" style="width:83.3%"></div></div></div>
+ </div>
+</div>
+
+<section id="about">
+ <h2>About me</h2>
+ <div class="about">
+  <div>
+   <p>I like questions that start with "who is being left out, and why?" My training is in biostatistics and epidemiology, and I've worked on survey analysis and health research, including antibiotic use and antimicrobial resistance.</p>
+   <p>I turn statistical results into short, clear findings that a team can act on, whether the data is about public health or business performance.</p>
+   <p>I'm looking for data analyst roles where I can use SQL, Power BI and statistics to support evidence-based decisions. <span class="edit">EDIT: add your target role or industry here.</span></p>
+  </div>
+  <div class="skills" id="skills">
+   <h3>Skills</h3>
+   <dl>
+    <dt>Dashboards and reporting</dt><dd>Power BI (DAX, Power Query), Excel</dd>
+    <dt>Databases</dt><dd>SQL <span class="edit">EDIT: name your database, e.g. MySQL</span></dd>
+    <dt>Statistics</dt><dd>SPSS, chi-square tests, cross-tabulation, composite scores, survey analysis</dd>
+    <dt>Programming</dt><dd>Python</dd>
+    <dt>Subject area</dt><dd>Epidemiology, public health, antimicrobial resistance</dd>
+   </dl>
+   <p><a href="resume.pdf">Download my resume (PDF)</a></p>
+  </div>
+ </div>
+</section>
+
+<section id="projects">
+ <h2>Projects</h2>
+
+ <article class="project">
+  <div class="shot"><img src="images/antibiotic-study.png" alt="Charts from the antibiotic knowledge and attitude study" onerror="this.remove()"><span>Add images/antibiotic-study.png</span></div>
+  <div>
+   <h3>Why people misuse antibiotics even when they know better</h3>
+   <p class="tags">SPSS, Excel, chi-square test, survey analysis</p>
+   <p>A survey of 350 adults in Isolo, Lagos, on antibiotic knowledge, attitudes and practice. Knowledge rose with age and income. Education shaped attitudes. No demographic factor predicted practice, which points to cost and access to care as the real barriers.</p>
+   <p class="links"><a href="YOUR-NOTION-CASE-STUDY-LINK">Read the case study</a></p>
+  </div>
+ </article>
+
+ <article class="project">
+  <div class="shot"><img src="images/tb-dashboard.png" alt="India TB pathways and cost of care dashboard" onerror="this.remove()"><span>Add images/tb-dashboard.png</span></div>
+  <div>
+   <h3>India TB: pathways and cost of care</h3>
+   <p class="tags">Power BI</p>
+   <p><span class="edit">EDIT: write 2 sentences. What question does it answer, which data did you use, and what did you find?</span></p>
+   <p class="links"><a href="https://github.com/deleisofficial/bi_with_dele">View on GitHub</a><a href="YOUR-VIDEO-LINK">Watch walkthrough</a></p>
+  </div>
+ </article>
+
+ <article class="project">
+  <div class="shot"><img src="images/nfl-dashboard.png" alt="NFL injuries dashboard" onerror="this.remove()"><span>Add images/nfl-dashboard.png</span></div>
+  <div>
+   <h3>NFL injuries dashboard</h3>
+   <p class="tags">Power BI</p>
+   <p><span class="edit">EDIT: write 2 sentences about the question, the data and the main finding.</span></p>
+   <p class="links"><a href="https://github.com/deleisofficial/bi_with_dele">View on GitHub</a></p>
+  </div>
+ </article>
+
+ <article class="project">
+  <div class="shot"><img src="images/sql-project.png" alt="SQL project output" onerror="this.remove()"><span>Add images/sql-project.png</span></div>
+  <div>
+   <h3><span class="edit">EDIT: SQL project title</span></h3>
+   <p class="tags">SQL</p>
+   <p><span class="edit">EDIT: describe the questions your queries answer.</span></p>
+   <p class="links"><a href="https://github.com/deleisofficial">View on GitHub</a></p>
+  </div>
+ </article>
+</section>
+
+<section id="contact" class="contact">
+ <h2>Contact</h2>
+ <p>Have a dataset or a question that needs a clearer answer? I'd like to hear about it.</p>
+ <ul>
+  <li>Email: <a href="mailto:chimundadele@gmail.com">chimundadele@gmail.com</a></li>
+  <li>LinkedIn: <a href="https://www.linkedin.com/in/ayodele-chimunda/">linkedin.com/in/ayodele-chimunda</a></li>
+  <li>GitHub: <a href="https://github.com/deleisofficial">github.com/deleisofficial</a></li>
+ </ul>
+</section>
+</main>
+<footer><div class="wrap">&copy; 2026 Ayodele Chimunda</div></footer>
+</body>
+</html>
