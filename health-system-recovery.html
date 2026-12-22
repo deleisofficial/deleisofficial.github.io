@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the Surge: 32 health systems | Ayodele Chimunda</title>
+<meta name="description" content="Power BI case study on how 32 health systems absorbed the pandemic shock, 2018 to 2024. Synthetic data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6f7;--ink:#14263a;--muted:#4d6074;--line:#cfdadf;--accent:#0b6b63;--accent-2:#e3a008;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;line-height:1.15;margin:0}
+a{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+nav{border-bottom:1px solid var(--line);padding:14px 0}
+nav .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+nav a{font-weight:600;text-decoration:none}
+header{padding:56px 0 32px}
+header h1{font-size:clamp(2rem,5vw,3.1rem);margin-bottom:14px}
+header p{color:var(--muted);max-width:40em;margin:0 0 8px}
+.note{background:#fff4d6;border-left:4px solid var(--accent-2);padding:10px 16px;margin:20px 0;border-radius:4px;font-size:.98rem}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:1.7rem;margin-bottom:18px}
+p,li{max-width:40em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.kpis li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;max-width:none}
+.kpis b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;color:var(--accent);line-height:1.1;margin-bottom:6px}
+figure{margin:26px 0}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;display:block;background:#dfe8ea;min-height:120px}
+figcaption{color:var(--muted);font-size:.95rem;margin-top:8px;max-width:44em}
+.finding{margin:0 0 22px}
+.finding h3{font-size:1.2rem;margin-bottom:4px}
+.caveat{color:var(--muted);font-size:.97rem}
+dl{margin:0}dt{font-weight:600;margin-top:12px}dd{margin:2px 0 0;color:var(--muted);max-width:40em}
+footer{padding:28px 0;color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="index.html">&larr; Back to portfolio</a><a href="#method">Method and limits</a></div></nav>
+<main class="wrap">
+<header>
+ <h1>After the Surge: how 32 health systems absorbed the pandemic shock</h1>
+ <p>A four-page Power BI report on capacity, recovery and workforce strain across 32 countries, 2018 to 2024. Built for the 10Alytics Global Hackathon 2026, Track 1: Health (Matched Team 339).</p>
+ <p><b>Tools:</b> Power BI (star-schema data model, measures, slicers), data cleaning and population-weighted roll-ups.</p>
+ <p class="note"><b>Synthetic data.</b> The dataset was simulated for the challenge and is not real-world evidence. Country names are real, but every performance, workforce and spending figure is simulated.</p>
+</header>
+
+<section>
+ <h2>The question</h2>
+ <p>A regional health authority board asked how health systems absorbed the pandemic shock, and which of them recovered. The data covers 32 countries, 212 fictional health system regions and 28 quarters, with an annual staff survey alongside.</p>
+ <p><b>My role:</b> I modelled the data, defined the measures, built the report, and wrote the findings and recommendations.</p>
+</section>
+
+<section>
+ <h2>Five findings for the board</h2>
+ <ul class="kpis">
+  <li><b>+9.7 pts</b>ICU occupancy rose from 69.4% to 79.1% in the acute phase. All 32 countries rose.</li>
+  <li><b>57.4%</b>ED 4-hour performance bottomed out in 2022 Q2. It was still 66.3% in 2024 Q4, against 77.7% in 2019.</li>
+  <li><b>+98%</b>UK elective waits went from 7.8 to 15.4 weeks since 2019, the largest rise of the 32 countries.</li>
+  <li><b>62% higher</b>UK staff vacancy rate: 12.8% against 7.9% for EU members. Burnout tracks vacancies (r = 0.58).</li>
+  <li><b>-5.4%</b>UK health spend per person: $4,758 against $5,029 for EU members.</li>
+ </ul>
+</section>
+
+<section>
+ <h2>The report</h2>
+
+ <figure>
+  <img src="images/health-page1-acute-care.png" alt="Power BI page 1: ICU occupancy by phase, ED 4-hour performance and respiratory illness by quarter">
+  <figcaption><b>Page 1, acute care.</b> ICU occupancy peaked in the acute phase. ED 4-hour performance fell furthest in 2022 Q2 and has not recovered. Respiratory illness returned to its 8.57% pre-pandemic level in 2023 Q1, so the ED problem outlasted the illness spike.</figcaption>
+ </figure>
+
+ <figure>
+  <img src="images/health-page2-elective-backlog.png" alt="Power BI page 2: elective wait by country, Germany and the Nordics by quarter, UK versus EU">
+  <figcaption><b>Page 2, elective backlog.</b> Waits rose in all 32 countries between 2019 and 2021, by anything from +1.2 weeks (New Zealand) to +22.5 (France). Only 10 countries were within 2 weeks of the median change (+8.0). Germany and the Nordics were back to about 9 weeks by late 2022. The UK passed the EU-member average in 2023, and only 8 of 32 countries were within 10% of their 2019 wait in 2024.</figcaption>
+ </figure>
+
+ <figure>
+  <img src="images/health-page3-spending-workforce.png" alt="Power BI page 3: health spend per person, burnout, vacancy rate and vacancy versus burnout scatter">
+  <figcaption><b>Page 3, spending and workforce.</b> The UK spend gap is steady at about 5% every year. Burnout peaked at 73.5 in 2022, then fell 4.3 points in the UK against 8.0 in other high-income countries. Across 1,484 region-years, vacancy and burnout have a moderate positive relationship (r = 0.58).</figcaption>
+ </figure>
+
+ <figure>
+  <img src="images/health-page4-disease-trends.png" alt="Power BI page 4: cardiovascular, diabetes and cancer trends by WHO region and income group">
+  <figcaption><b>Page 4, disease trends.</b> Recorded cardiovascular disease and diabetes rose in every WHO region, most in Africa. Recorded cancer is roughly ten times higher in high-income countries, but that reflects diagnosis and registration capacity, not true incidence.</figcaption>
+ </figure>
+</section>
+
+<section>
+ <h2>What did not move</h2>
+ <p>Not every metric tracked the pandemic. Beds per 1,000 (3.00 to 2.94), length of stay (7.1 to 7.2 days) and 30-day readmission (13.8% to 13.7%) barely changed across the phases. Burnout showed no relationship with ED 4-hour performance at region level (r = 0.00), and length of stay barely related to readmission (r = 0.10).</p>
+ <p>This suggests the pressure showed up in access (ICU, ED, waits), not in how resources were used per patient. Reporting a flat result clearly is a finding too.</p>
+</section>
+
+<section>
+ <h2>Recommendations</h2>
+ <div class="finding"><h3>1. Prioritise elective capacity where waits are still far above 2019</h3>
+  <p>UK waits are 1.98 times their 2019 level, while Germany and the Nordics recovered within about six quarters of their 2021 peak.</p>
+  <p class="caveat">Caveat: the data cannot show what Germany and the Nordics did differently.</p></div>
+ <div class="finding"><h3>2. Treat vacancies as a retention problem</h3>
+  <p>UK vacancy is 12.8% against 7.9% for EU members, and burnout rises with vacancy.</p>
+  <p class="caveat">Caveat: this is an association, not proof that vacancies cause burnout.</p></div>
+ <div class="finding"><h3>3. Plan ICU and ED capacity for the next shock</h3>
+  <p>ICU rose 9.7 points, and ED 4-hour performance never returned to its 2019 level.</p>
+  <p class="caveat">Caveat: the pandemic phases are scenario labels, not forecasts.</p></div>
+</section>
+
+<section id="method">
+ <h2>Method and limits</h2>
+ <dl>
+  <dt>Weighting</dt><dd>Regional values are weighted by region population when rolled up to country, group or year.</dd>
+  <dt>EU comparison</dt><dd>EU means the 10 member countries in the data, pooled and population-weighted. The UK is not in the group. A simple average of the 10 countries would put the UK spend gap at -14.2% instead of -5.4%, so the averaging method matters.</dd>
+  <dt>Phases</dt><dd>Pre-Pandemic 2018 Q1 to 2020 Q1; Acute 2020 Q2 to 2021 Q3; Recovery 2021 Q4 to 2022 Q4; Post 2023 Q1 to 2024 Q4.</dd>
+  <dt>Elective wait</dt><dd>A weighted average of regional medians, so it is an approximation.</dd>
+  <dt>Disease rates</dt><dd>Cardiovascular, cancer and mortality are crude all-age rates. Diabetes is age-adjusted.</dd>
+  <dt>Vacancy and burnout</dt><dd>Pearson r over all 1,484 region-years.</dd>
+  <dt>Waste and supplies</dt><dd>The data has no direct waste, supply or environmental columns, so efficiency is shown through proxies such as length of stay and readmission.</dd>
+ </dl>
+</section>
+</main>
+<footer><div class="wrap">Synthetic data, simulated for the 10Alytics Global Hackathon 2026. Not real-world evidence.<br>&copy; 2026 Ayodele Chimunda</div></footer>
+</body>
+</html>
