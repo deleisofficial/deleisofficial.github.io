@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antibiotic use and resistance in Isolo, Lagos | Ayodele Chimunda</title>
+<meta name="description" content="Survey analysis of antibiotic knowledge, attitudes and practice among 350 adults in Isolo, Lagos, using SPSS and chi-square tests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6f7;--ink:#14263a;--muted:#4d6074;--line:#cfdadf;--accent:#0b6b63;--accent-2:#e3a008;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;line-height:1.15;margin:0}
+a{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+nav{border-bottom:1px solid var(--line);padding:14px 0}
+nav .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+nav a{font-weight:600;text-decoration:none}
+header{padding:56px 0 32px}
+header h1{font-size:clamp(2rem,5vw,3.1rem);margin-bottom:14px}
+header p{color:var(--muted);max-width:40em;margin:0 0 8px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:1.7rem;margin-bottom:18px}
+p,li{max-width:40em}
+.edit{background:#fff4d6;border-radius:3px;padding:0 4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.cards li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;max-width:none}
+.cards b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;color:var(--accent);line-height:1.1;margin-bottom:6px}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;max-width:560px}
+.bar{margin:14px 0}
+.bar span{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem;margin-bottom:6px}
+.track{background:#e4ecee;border-radius:4px;height:16px}
+.fill{height:16px;border-radius:4px;background:var(--accent)}
+.fill.hi{background:var(--accent-2)}
+figure{margin:24px 0}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;display:block}
+figcaption{color:var(--muted);font-size:.95rem;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:.97rem;background:var(--card)}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#e4ecee}
+.scroll{overflow-x:auto}
+dl{margin:0}dt{font-weight:600;margin-top:12px}dd{margin:2px 0 0;color:var(--muted);max-width:40em}
+footer{padding:28px 0;color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="index.html">&larr; Back to portfolio</a><a href="#method">Method and limits</a></div></nav>
+<main class="wrap">
+<header>
+ <h1>Why people misuse antibiotics even when they know better</h1>
+ <p>A survey analysis of antibiotic knowledge, attitudes and practice among 350 adults in Isolo, Lagos, and what it suggests for antimicrobial resistance (AMR) interventions.</p>
+ <p><b>Tools:</b> IBM SPSS Statistics (v27), Excel, chi-square tests, cross-tabulation, multiple response analysis.</p>
+</header>
+
+<section>
+ <h2>The question</h2>
+ <p>This study aimed to assess the knowledge, attitudes and practices (KAP) of antibiotic use among adult residents of Isolo Local Council Development Area, Lagos State, Nigeria. Which sociodemographic factors shape knowledge and attitudes, and why does inappropriate practice persist? Antimicrobial resistance (AMR) is a growing public health problem in Nigeria, and self-medication and inappropriate use contribute to it.</p>
+ <p><b>My role:</b> I designed the analysis, cleaned and managed the primary survey data, built the composite knowledge, attitude and practice scores, ran the statistical tests, and wrote up the findings and recommendations.</p>
+ <p><b>Data:</b> cross-sectional online questionnaire, N = 350 adults, responses collected 5 to 28 November 2025.</p>
+</section>
+
+<section>
+ <h2>Key findings</h2>
+ <ul class="cards">
+  <li><b>54% / 29% / 24%</b>of respondents had good knowledge, a positive attitude and good practice. Practice was the weakest of the three.</li>
+  <li><b>34.8% to 83.3%</b>Good knowledge rose with age, from the 18 to 25 group to the 60+ group (&chi;&sup2; = 17.079, p = 0.001, Cram&eacute;r&rsquo;s V = 0.22).</li>
+  <li><b>75%</b>of the lowest income group (under &#8358;20,000 a month) had poor knowledge (&chi;&sup2; = 19.397, p = 0.001, V = 0.24).</li>
+  <li><b>46.0% vs 15.5%</b>had a positive attitude among tertiary and secondary education groups (&chi;&sup2; = 27.382, p &lt; 0.001, V = 0.28).</li>
+ </ul>
+ <figure><img src="images/antibiotic-knowledge.png" alt="Bar charts of the percentage with good antibiotic knowledge by age group and by monthly income. Knowledge rises from 34.8 percent at 18 to 25 to 83.3 percent at 60 and over, and is lowest, at 25 percent, for incomes under 20,000 naira.">
+  <figcaption>Good knowledge by age group and by income, with group sizes.</figcaption></figure>
+ <figure><img src="images/antibiotic-attitude.png" alt="Bar chart of the percentage with a positive attitude by education level: 29.2 percent no education, 26.7 primary, 15.5 secondary and 46.0 tertiary.">
+  <figcaption>Positive attitude by highest level of education, with group sizes.</figcaption></figure>
+ <p style="margin-top:14px">Education also had a smaller association with knowledge (&chi;&sup2; = 8.979, p = 0.030, V = 0.16). The 60+ group is small (n = 18), so that estimate is imprecise.</p>
+</section>
+
+<section>
+ <h2>The gap between knowing and doing</h2>
+ <p>No sociodemographic factor was associated with practice (all 9 tests p &gt; 0.05, smallest p = 0.16). But knowledge and attitude were, and attitude mattered more:</p>
+ <figure><img src="images/antibiotic-practice-gap.png" alt="Bar chart of the percentage with good practice: 16.9 percent with poor knowledge, 30.0 percent with good knowledge, 18.5 percent with a negative attitude and 37.3 percent with a positive attitude.">
+  <figcaption>Share of respondents with good practice, by knowledge and attitude group.</figcaption></figure>
+ <p>Knowledge (&chi;&sup2; = 8.203, p = 0.004, V = 0.15) and attitude (&chi;&sup2; = 13.866, p &lt; 0.001, V = 0.20) were both linked to practice. After adjusting for age, education and sex in a logistic regression, a positive attitude stayed significant (odds ratio 2.2, 95% CI 1.2 to 4.0, p = 0.009) but knowledge did not (odds ratio 1.6, 95% CI 0.9 to 2.8, p = 0.14). The model explained little (pseudo R&sup2; = 0.06).</p>
+ <p>The gap is still large: 70% of people with good knowledge and 63% of those with a positive attitude had poor practice. Knowing is not enough.</p>
+ <p>The most common reasons given for taking antibiotics without a prescription, among the 340 respondents who answered, were difficulty accessing healthcare facilities (51.5%), the cost of seeing a doctor (29.1%), expecting the doctor to prescribe one anyway (27.1%), feeling better faster (24.7%) and believing antibiotics cure any illness (21.8%). These point to access and cost as likely barriers, but this survey cannot show they cause misuse.</p>
+ <figure><img src="images/antibiotic-barriers.png" alt="Horizontal bar chart of reasons for taking antibiotics without a prescription. Difficulty accessing healthcare is highest at 51.5 percent, then cost at 29.1 percent."><figcaption>Reasons given for taking antibiotics without a prescription (more than one could be ticked).</figcaption></figure>
+</section>
+
+<section>
+ <h2>Recommendations</h2>
+ <div class="scroll"><table>
+  <tr><th>Area</th><th>Recommendation</th></tr>
+  <tr><td>Health system</td><td>Reduce cost barriers to primary care and improve access to affordable diagnostic services.</td></tr>
+  <tr><td>Education</td><td>Target campaigns at young adults and low-income groups. Aim at beliefs and attitudes (such as "stop once I feel better"), not only facts.</td></tr>
+  <tr><td>Behaviour</td><td>Clearer antibiotic labelling, community pharmacy engagement, and discouraging symptom-only use.</td></tr>
+ </table></div>
+</section>
+
+<section id="method">
+ <h2>Method and limits</h2>
+ <dl>
+  <dt>Scoring</dt><dd>Knowledge: 23 points, good if 13 or more. Attitude: 10 points, positive if 6 or more. Practice: 8 points, good if 5 or more. One point per correct or desirable answer, following a written scoring guide.</dd>
+  <dt>Tests</dt><dd>Frequencies and row percentages for all variables. Chi-square tests of independence for 9 sociodemographic factors against knowledge, attitude and practice (27 tests, p &lt; 0.05), with Cram&eacute;r&rsquo;s V for effect size and logistic regression for adjusted effects. "Tick all that apply" questions used multiple response analysis, so totals were not inflated.</dd>
+  <dt>Multiple testing</dt><dd>4 of 27 tests were significant at 0.05. Three stay significant after a Bonferroni correction (p &lt; 0.0019): age and income with knowledge, and education with attitude. Education with knowledge (p = 0.030) does not.</dd>
+  <dt>Limitations</dt><dd>Cross-sectional, so it cannot show causes. Answers are self-reported. The sample is one community and not necessarily representative: 56% female, 61% Yoruba, 65% married. Some categories are small (for example Hausa n = 30, and one respondent each for two other ethnic groups), so the ethnicity and marital status tests have unreliable cells, though none were significant.</dd>
+ </dl>
+ <p><a href="https://github.com/deleisofficial/antibiotic-kap-study-lagos">View the analysis files on GitHub</a></p>
+</section>
+</main>
+<footer><div class="wrap">&copy; 2026 Ayodele Chimunda</div></footer>
+</body>
+</html>
