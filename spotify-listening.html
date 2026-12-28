@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I listen: four years of Spotify data | Ayodele Chimunda</title>
+<meta name="description" content="A data analysis of 47,537 of my own Spotify plays using Python, PostgreSQL and Power BI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6f7;--ink:#14263a;--muted:#4d6074;--line:#cfdadf;--accent:#0b6b63;--accent-2:#e3a008;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;line-height:1.15;margin:0}
+a{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+nav{border-bottom:1px solid var(--line);padding:14px 0}
+nav .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+nav a{font-weight:600;text-decoration:none}
+header{padding:56px 0 32px}
+header h1{font-size:clamp(2rem,5vw,3.1rem);margin-bottom:14px}
+header p{color:var(--muted);max-width:40em;margin:0 0 8px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:1.7rem;margin-bottom:18px}
+p,li{max-width:40em}
+.edit{background:#fff4d6;border-radius:3px;padding:0 4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.cards li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;max-width:none}
+.cards b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;color:var(--accent);line-height:1.1;margin-bottom:6px}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;max-width:560px}
+.bar{margin:14px 0}
+.bar span{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem;margin-bottom:6px}
+.track{background:#e4ecee;border-radius:4px;height:16px}
+.fill{height:16px;border-radius:4px;background:var(--accent)}
+.fill.hi{background:var(--accent-2)}
+figure{margin:24px 0}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;display:block}
+figcaption{color:var(--muted);font-size:.95rem;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:.97rem;background:var(--card)}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#e4ecee}
+.scroll{overflow-x:auto}
+dl{margin:0}dt{font-weight:600;margin-top:12px}dd{margin:2px 0 0;color:var(--muted);max-width:40em}
+footer{padding:28px 0;color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="index.html">&larr; Back to portfolio</a><a href="#method">Method and limits</a></div></nav>
+<main class="wrap">
+<header>
+ <h1>How I listen: four years of Spotify data</h1>
+ <p>I analysed my own streaming history to see how my taste changed, when I listen and what makes me press skip.</p>
+ <p><b>Tools:</b> Python (pandas), PostgreSQL, Power BI (DAX).</p>
+</header>
+<section>
+ <h2>The questions</h2>
+ <p>How has my taste changed? When and on what do I listen? Do I skip unfamiliar songs more? What do my obsessions, sessions and album listening look like?</p>
+ <p><b>Data:</b> 47,537 music plays, about 1,921 hours, January 2023 to 24 December 2026, from Spotify&rsquo;s Extended streaming history.</p>
+</section>
+<section>
+ <h2>Key findings</h2>
+ <ul class="cards">
+  <li><b>36% vs 20%</b>of plays skipped with shuffle on and off.</li>
+  <li><b>46% to 5%</b>of listening time went to artists first heard that year, 2024 against 2026.</li>
+  <li><b>9 am</b>is my biggest listening hour, and 4 am my quietest.</li>
+  <li><b>90 plays</b>of &ldquo;The Bad Guy&rdquo; by Rzla in one day, 25 February 2026.</li>
+ </ul>
+</section>
+<section>
+ <h2>Familiarity mattered less than I expected</h2>
+ <p>Songs I had never played were skipped only slightly more often than songs I had played 20 or more times.</p>
+ <div class="chart"><div class="bar"><span>First time<span>26.0%</span></span><div class="track"><div class="fill" style="width:65%"></div></div></div><div class="bar"><span>1 to 4 earlier plays<span>24.8%</span></span><div class="track"><div class="fill" style="width:62%"></div></div></div><div class="bar"><span>5 to 19 earlier plays<span>23.5%</span></span><div class="track"><div class="fill" style="width:59%"></div></div></div><div class="bar"><span>20 or more<span>23.0%</span></span><div class="track"><div class="fill" style="width:57%"></div></div></div></div>
+ <p>Shuffle showed a much wider gap. This is an association, not proof that shuffle causes skipping.</p>
+ <div class="chart"><div class="bar"><span>Shuffle off<span>19.6%</span></span><div class="track"><div class="fill" style="width:49%"></div></div></div><div class="bar"><span>Shuffle on<span>35.9%</span></span><div class="track"><div class="fill hi" style="width:90%"></div></div></div></div>
+</section>
+<section>
+ <h2>Listening by year</h2>
+ <div class="chart"><div class="bar"><span>2023<span>70 h</span></span><div class="track"><div class="fill" style="width:10%"></div></div></div><div class="bar"><span>2024<span>704 h</span></span><div class="track"><div class="fill hi" style="width:100%"></div></div></div><div class="bar"><span>2025<span>579 h</span></span><div class="track"><div class="fill" style="width:82%"></div></div></div><div class="bar"><span>2026 (to 24 Dec)<span>569 h</span></span><div class="track"><div class="fill" style="width:81%"></div></div></div></div>
+ <p>J. Cole and Drake were my top two artists in both 2025 and 2026.</p>
+</section>
+<section>
+ <h2>Deeper habits</h2>
+ <ul>
+  <li>My listening sessions averaged 30 to 41 minutes a year. The longest was 5.5 hours, in 2024.</li>
+  <li><i>2014 Forest Hills Drive</i> (10-Year Anniversary Edition) had the most unshuffled runs of 3 or more songs.</li>
+  <li>At 8 am, 92% of my listening was on Android. At 2 am, Windows rose to 40%.</li>
+ </ul>
+</section>
+<section>
+ <h2>The SQL behind it</h2>
+<h3 style="margin-top:24px">Top artists each year (window function)</h3>
+<p>Result: J. Cole and Drake were my top two in both 2025 and 2026.</p>
+<div class="scroll"><pre style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;font-size:.85rem">-- Q2. Top 5 artists each year (window function: rank restarts each year)
+WITH a AS (
+  SELECT year, artist, SUM(minutes)/60.0 AS hours
+  FROM plays GROUP BY year, artist
+), r AS (
+  SELECT *, RANK() OVER (PARTITION BY year ORDER BY hours DESC) AS rnk FROM a
+)
+SELECT year, rnk, artist, ROUND(hours,1) AS hours FROM r
+WHERE rnk &lt;= 5 ORDER BY year, rnk;</pre></div>
+<h3 style="margin-top:24px">Listening to newly heard artists (join)</h3>
+<p>Result: 46% in 2024, 10% in 2025 and 5% in 2026.</p>
+<div class="scroll"><pre style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;font-size:.85rem">-- Q3. Share of each year&#x27;s listening from artists first heard that year (JOIN)
+-- Note: 2023 looks high because little earlier history exists
+WITH first_heard AS (
+  SELECT artist, MIN(year) AS first_year FROM plays GROUP BY artist
+)
+SELECT p.year,
+  ROUND(100.0*SUM(CASE WHEN f.first_year = p.year THEN p.minutes ELSE 0 END)
+        / SUM(p.minutes),1) AS pct_new_artists
+FROM plays p JOIN first_heard f ON p.artist = f.artist
+GROUP BY p.year ORDER BY p.year;</pre></div>
+</section>
+<section>
+ <h2>Dashboard</h2>
+<figure><img src="spotify-page1.png" alt="Power BI dashboard page: Taste over time" onerror="this.parentNode.remove()"><figcaption>Taste over time</figcaption></figure>
+<figure><img src="spotify-page2.png" alt="Power BI dashboard page: Listening habits" onerror="this.parentNode.remove()"><figcaption>Listening habits</figcaption></figure>
+<figure><img src="spotify-page3.png" alt="Power BI dashboard page: Skipping" onerror="this.parentNode.remove()"><figcaption>Skipping</figcaption></figure>
+<figure><img src="spotify-page4.png" alt="Power BI dashboard page: Deeper habits" onerror="this.parentNode.remove()"><figcaption>Deeper habits</figcaption></figure>
+</section>
+<section id="method">
+ <h2>Method and limits</h2>
+ <dl>
+  <dt>Cleaning</dt><dd>Removed exact duplicates, podcasts and IP addresses, and converted UTC to Lagos time.</dd>
+  <dt>Definitions</dt><dd>Skip: I pressed forward. Session: ends after more than 30 minutes without playback. Familiarity: earlier plays of the same artist and title. Album run: 3 or more different songs in a row from one album, 30 seconds or more each, shuffle off.</dd>
+  <dt>Limitations</dt><dd>One listener, so this describes only me and does not show causes. History before 2023 is thin, which inflates the share of &ldquo;new&rdquo; artists in early years. The data has no mood, genre or track numbers.</dd>
+  <dt>Next</dt><dd>A model to predict whether I will skip a song.</dd>
+ </dl>
+ <p><a href="https://github.com/deleisofficial/spotify-listening-analysis">View the code on GitHub</a></p>
+</section>
+</main>
+<footer><div class="wrap">&copy; 2026 Ayodele Chimunda</div></footer>
+</body>
+</html>
