@@ -113,6 +113,13 @@ SELECT p.year,
         / SUM(p.minutes),1) AS pct_new_artists
 FROM plays p JOIN first_heard f ON p.artist = f.artist
 GROUP BY p.year ORDER BY p.year;</pre></div>
+
+ <h3 style="margin-top:24px">Strangely listened to music at every hour of the day</h3>
+<p>Result: All round the clock, with 9 am on top and 4 am on the bottom.</p>
+<div class="scroll"><pre style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;font-size:.85rem">-- Q4. Listening by hour of day
+SELECT hour, ROUND(SUM(minutes)/60.0) AS hours
+FROM plays GROUP BY hour ORDER BY hours desc;</pre></div>
+ 
 </section>
 <section>
  <h2>Dashboard</h2>
