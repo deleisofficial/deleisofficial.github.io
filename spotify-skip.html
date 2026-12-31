@@ -61,6 +61,8 @@ footer{padding:28px 0;color:var(--muted);font-size:.95rem}
  <p>Tested once on 7,549 unseen plays, July to 24 December 2026.</p>
  <div class="scroll"><table><tr><th>Method</th><th>ROC AUC</th><th>Average precision</th></tr><tr><td>Same guess for every play</td><td>0.500</td><td>0.279</td></tr><tr><td>Shuffle on or off only</td><td>0.556</td><td>0.319</td></tr><tr><td>Logistic regression</td><td>0.775</td><td>0.603</td></tr></table></div>
  <p>ROC AUC 0.775 means that, given one skipped and one unskipped play, the model ranks the skipped one higher about 78% of the time.</p>
+ <figure><img src="skip-by-tenth.png" alt="Actual skip rate rises from 8.9 percent in the lowest-risk tenth of plays to 75.1 percent in the highest"></figure>
+ <p>Sorted into ten equal groups by predicted risk, the actual skip rate rose at every step, from 8.9% to 75.1%.</p>
 </section>
 <section>
  <h2>How the model learned and was checked</h2>
