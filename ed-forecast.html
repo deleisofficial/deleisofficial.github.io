@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a model forecast next quarter? | Ayodele Chimunda</title>
+<meta name="description" content="Forecasting next quarter's emergency department performance on synthetic data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6f7;--ink:#14263a;--muted:#4d6074;--line:#cfdadf;--accent:#0b6b63;--accent-2:#e3a008;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque", "Segoe UI", sans-serif;line-height:1.15;margin:0}
+a{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+nav{border-bottom:1px solid var(--line);padding:14px 0}
+nav .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+nav a{font-weight:600;text-decoration:none}
+header{padding:56px 0 32px}
+header h1{font-size:clamp(2rem,5vw,3.1rem);margin-bottom:14px}
+header p{color:var(--muted);max-width:40em;margin:0 0 8px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:1.7rem;margin-bottom:18px}
+p,li{max-width:40em}
+.edit{background:#fff4d6;border-radius:3px;padding:0 4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.cards li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;max-width:none}
+.cards b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;color:var(--accent);line-height:1.1;margin-bottom:6px}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;max-width:560px}
+.bar{margin:14px 0}
+.bar span{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem;margin-bottom:6px}
+.track{background:#e4ecee;border-radius:4px;height:16px}
+.fill{height:16px;border-radius:4px;background:var(--accent)}
+.fill.hi{background:var(--accent-2)}
+figure{margin:24px 0}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;display:block}
+figcaption{color:var(--muted);font-size:.95rem;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:.97rem;background:var(--card)}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#e4ecee}
+.scroll{overflow-x:auto}
+dl{margin:0}dt{font-weight:600;margin-top:12px}dd{margin:2px 0 0;color:var(--muted);max-width:40em}
+footer{padding:28px 0;color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="index.html">&larr; Back to portfolio</a><a href="#method">Method and limits</a></div></nav>
+<main class="wrap">
+<header>
+ <h1>Can a model forecast next quarter?</h1>
+ <p>Forecasting each region’s 4-hour emergency department performance one quarter ahead, using synthetic data.</p>
+ <p><b>Tools:</b> Python (pandas, scikit-learn, matplotlib), Google Colab.</p>
+</header>
+<section>
+ <h2>The result</h2>
+ <p>Not consistently. “Same as last quarter” beat both models on 2023, and both models beat it on 2024, so I kept the simple forecast.</p>
+ <figure><img src="ed-forecast-result.png" alt="Mean absolute error in 2023: baseline 3.20, ridge 3.54, forest 3.47. In 2024: baseline 2.68, ridge 2.47, forest 2.52."></figure>
+ <div class="scroll"><table>
+<tr><th>Method</th><th>2023 MAE</th><th>2024 MAE</th></tr>
+<tr><td>Same as last quarter</td><td>3.20</td><td>2.68</td></tr>
+<tr><td>Ridge regression</td><td>3.54</td><td>2.47</td></tr>
+<tr><td>Random forest</td><td>3.47</td><td>2.52</td></tr>
+</table></div>
+ <p>MAE is the average miss in percentage points, so lower is better.</p>
+ <figure><img src="ed-forecast-years.png" alt="Error by year from 2020 to 2024. The models beat the baseline in 2020 and 2024 and lose from 2021 to 2023."><figcaption>Each year predicted from earlier years only, using ED history and the country average.</figcaption></figure>
+</section>
+<section>
+ <h2>How the model learned and was checked</h2>
+ <dl>
+  <dt>What it does</dt><dd>It takes what is known at the end of a quarter and estimates the change to the next one.</dd>
+  <dt>Training</dt><dd>Models learned from quarters up to 2022.</dd>
+  <dt>Validation</dt><dd>Settings and inputs were compared on 2023.</dd>
+  <dt>Test</dt><dd>Setups were fixed, models refitted up to 2023, then scored once on 2024.</dd>
+ </dl>
+</section>
+<section>
+ <h2>Choosing the model</h2>
+ <p>On 2023 the baseline won. The models expected further falls while performance was rising. On 2024 ridge did better in 28 of 32 countries, but one good year was not enough to switch.</p>
+</section>
+<section>
+ <h2>What I learned</h2>
+ <ul>
+  <li>A simple baseline can be hard to beat when conditions change.</li>
+  <li>ICU occupancy and respiratory illness helped in 2021, but not reliably afterwards.</li>
+  <li>From 2019 to 2024, 6.0 to 7.2 of the 10 regions predicted lowest were in the bottom 10 next quarter, on average.</li>
+ </ul>
+</section>
+<section id="method">
+ <h2>Method and limits</h2>
+ <dl>
+  <dt>No leakage</dt><dd>Inputs use the current quarter or earlier; I tested this by deleting later data and rebuilding them.</dd>
+  <dt>Limitations</dt><dd>The data is synthetic. I had seen 2024 in early exploration. Data is assumed to be ready at quarter end. Results are not causal.</dd>
+ </dl>
+ <p><a href="https://github.com/deleisofficial">View my GitHub</a></p>
+</section>
+</main>
+<footer><div class="wrap">&copy; 2026 Ayodele Chimunda</div></footer>
+</body>
+</html>
